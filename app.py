@@ -277,7 +277,7 @@ def lifecycle(job):
     def minutes(a,b):
         try:
             v=(datetime.datetime.fromisoformat(normalize_job_date(b))-datetime.datetime.fromisoformat(normalize_job_date(a))).total_seconds()/60
-            return round(v,2) if v>=0 else None
+            return v if v>=0 else None
         except (ValueError,TypeError): return None
     return {'create_to_assign':minutes(job.get('Z_CREATE_DATE'),job.get('ASSIGN_DATE')),
             'create_to_done':minutes(job.get('Z_CREATE_DATE'),job.get('REPORT_DATE')),
